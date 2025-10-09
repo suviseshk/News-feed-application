@@ -1,15 +1,13 @@
-// This function is still used by the other header buttons
 function showWIPAlert() {
-    alert('The work is in progress.');
+    alert('This webpage is in development,Some features May not Work');
 }
 
-const apiKey = '6905204c888a44758db56c1dbbfe4d51'; // Your API key
+const apiKey = '6905204c888a44758db56c1dbbfe4d51';
 const topHeadlinesUrl = `https://newsapi.org/v2/top-headlines?country=us&apiKey=${apiKey}`;
 const newsContainer = document.getElementById('newsContainer');
 
 let fetchedArticles = []; // To store the articles fetched from the API
 
-// ---- NEW SEARCH FUNCTIONALITY ----
 function searchArticles() {
     const query = prompt("Enter a topic to search for:");
     if (query) {
@@ -17,31 +15,23 @@ function searchArticles() {
         fetchNews(searchUrl);
     }
 }
-
-// ---- NEW SAVE FUNCTIONALITY ----
-
-// Helper function to get saved articles from localStorage
 function getSavedArticles() {
     return JSON.parse(localStorage.getItem('savedNewsArticles')) || {};
 }
 
-// Function to save or unsave an article
 function toggleSaveArticle(articleUrl) {
     const savedArticles = getSavedArticles();
     const articleToSave = fetchedArticles.find(article => article.url === articleUrl);
 
     if (savedArticles[articleUrl]) {
-        // Article is already saved, so unsave it
         delete savedArticles[articleUrl];
     } else {
-        // Article is not saved, so save it
         savedArticles[articleUrl] = articleToSave;
     }
 
     localStorage.setItem('savedNewsArticles', JSON.stringify(savedArticles));
 }
 
-// Event listener to handle clicks on the save buttons
 newsContainer.addEventListener('click', (event) => {
     const saveButton = event.target.closest('.save-btn');
     if (saveButton) {
@@ -54,7 +44,6 @@ newsContainer.addEventListener('click', (event) => {
     }
 });
 
-// Function to update a single button's look
 function updateSaveButtonUI(button, isSaved) {
     if (isSaved) {
         button.innerHTML = `
@@ -72,7 +61,6 @@ function updateSaveButtonUI(button, isSaved) {
 }
 
 
-// --- UPDATED CARD AND FETCHING LOGIC ---
 
 function createCard(article) {
     const imageUrl = article.urlToImage ? article.urlToImage : 'https://via.placeholder.com/150';
@@ -129,6 +117,4 @@ async function fetchNews(url) {
         newsContainer.innerHTML = `<p class="text-red-500 text-center">${error.message}. Could not fetch news.</p>`;
     }
 }
-
-// --- Load initial news on page load ---
 fetchNews(topHeadlinesUrl);
